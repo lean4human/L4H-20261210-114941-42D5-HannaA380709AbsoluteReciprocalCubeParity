@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the ordinary generating series for OEIS A380709, specified by the formal equation",
+      "id": "ordinary-coefficients",
+      "lean_fragment": "∀ n : ℕ, coeff n A % 2 =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reciprocal $A(x)^{-1}$ is the multiplicative inverse of $A(x)$ in $\\mathbb{Z}[[x]]$, which exists because $A(0)=1$.",
+      "id": "normalized-reciprocal",
+      "lean_fragment": "constantCoeff A = 1 ∧\n      A = 1 + X * (mk (fun n => |coeff n (invOfUnit A 1)|)) ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer formal power series $\\sum_{j\\ge 0}b_jx^j$, define $\\operatorname{Abs}(\\sum_{j\\ge 0}b_jx^j)=\\sum_{j\\ge 0}|b_j|x^j$.",
+      "id": "coefficientwise-absolute-value",
+      "lean_fragment": "mk (fun n => |coeff n (invOfUnit A 1)|)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the ordinary generating series for OEIS A380709, specified by the formal equation\n$$\nA(x)=1+x\\bigl(\\operatorname{Abs}(A(x)^{-1})\\bigr)^3.\n$$",
+      "id": "defining-equation",
+      "lean_fragment": "A = 1 + X * (mk (fun n => |coeff n (invOfUnit A 1)|)) ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the equation has a solution in $\\mathbb{Z}[[x]]$ with $A(0)=1$ and that, for every such solution and every nonnegative integer $n$,",
+      "id": "existence-and-all-solutions",
+      "lean_fragment": "(∃ A : PowerSeries ℤ, IsGeneratingSeries A) ∧\n    ∀ A : PowerSeries ℤ, IsGeneratingSeries A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the equation has a solution in $\\mathbb{Z}[[x]]$ with $A(0)=1$ and that, for every such solution and every nonnegative integer $n$,\n$$\na(n)\\equiv\\binom{4n-1}{n}\\pmod{2}.\n$$",
+      "id": "all-index-parity",
+      "lean_fragment": "∀ n : ℕ, coeff n A % 2 =\n        (if n = 0 then 1 else (Nat.choose (4 * n - 1) n : ℤ)) % 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $n=0$ the binomial coefficient is interpreted as $\\binom{-1}{0}=1$.",
+      "id": "zero-index",
+      "lean_fragment": "(if n = 0 then 1 else (Nat.choose (4 * n - 1) n : ℤ)) % 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4178aebc8c035e715dd89c22691ec3a830e15812",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states existence of a normalized integer formal series for the reciprocal-cube equation and makes the congruence at each natural index of every such series the conclusion to prove. The convention at zero is explicit.",
+      "credit": "The OEIS entry and the conjecture are credited to Paul D. Hanna. The February 2025 date is the OEIS author-line date. The fixed TrureTuring formalization supplies the existence and uniqueness bridge and proves the parity law.",
+      "motivation": "The parity law characterizes the positive degrees with odd coefficients of A380709 via the binomial residues referenced by A263132, and includes the odd constant coefficient.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the ordinary generating series for OEIS A380709, specified by the formal equation\n$$\nA(x)=1+x\\bigl(\\operatorname{Abs}(A(x)^{-1})\\bigr)^3.\n$$\n\nShow that the equation has a solution in $\\mathbb{Z}[[x]]$ with $A(0)=1$ and that, for every such solution and every nonnegative integer $n$,\n$$\na(n)\\equiv\\binom{4n-1}{n}\\pmod{2}.\n$$\nAt $n=0$ the binomial coefficient is interpreted as $\\binom{-1}{0}=1$.",
+      "title": "Hanna’s parity conjecture for OEIS A380709"
+    },
+    "zh": {
+      "contribution": "Lean 目标把有解写成独立义务，并要求每个满足归一化的整系数形式幂级数解在每个自然数下标处满足同余。零下标的二项式约定由独立分支给出。",
+      "credit": "OEIS 条目及该猜想归于 Paul D. Hanna。2025 年 2 月是条目作者栏的日期。固定提交中的 TrureTuring 形式化提供存在性、用于识别任意解的唯一性，以及完整的奇偶性结论。",
+      "motivation": "这条奇偶性定律用二项式系数的模二余数刻画 A380709 中奇系数的正下标，对应原文所引 A263132，并包含奇常数项。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n$ 为 OEIS A380709 的普通生成级数，满足下列形式幂级数方程。\n$$\nA(x)=1+x\\bigl(\\operatorname{Abs}(A(x)^{-1})\\bigr)^3.\n$$\n\n证明该方程在 $\\mathbb{Z}[[x]]$ 中存在满足 $A(0)=1$ 的解，并且对每个这样的解及每个非负整数 $n$，都有\n$$\na(n)\\equiv\\binom{4n-1}{n}\\pmod{2}.\n$$\n当 $n=0$ 时，二项式系数按 $\\binom{-1}{0}=1$ 理解。",
+      "title": "Hanna 关于 OEIS A380709 的系数奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114941-42D5-HannaA380709AbsoluteReciprocalCubeParity",
+  "review_scope": {
+    "boundary_cases": "At zero, the binomial convention yields one and A has constant coefficient one. At all positive indices the upper entry 4n−1 is a natural number.",
+    "correspondence": {
+      "conclusion": "A normalized solution exists, and every normalized solution has the stated parity at all natural indices, including zero.",
+      "correspondence": "The frozen predicate mirrors the coefficient ring, normalization, inverse and cube. Equality of integer remainder modulo two expresses the displayed congruence.",
+      "definitions": "Use the ordinary integer generating series, its multiplicative formal inverse, and the series of pointwise absolute values of the inverse coefficients.",
+      "hypotheses": "Assume the constant coefficient is one and the series satisfies the formal equation with the cube formed after applying coefficientwise absolute value.",
+      "reviewer": "site-review-BgKnk9gXmdh7ulE2yOwtgPpcpmqhZ3nmoCe6NLUU4Q0",
+      "scope": "This is the sole A380709 COMMENTS conjecture. The added existence obligation and the all-normalized-solutions formulation present the given sequence nonvacuously. Upstream uniqueness identifies that scope with the source sequence.",
+      "source_statement": "OEIS A380709 COMMENTS gives a(n) congruent to binomial(4n−1,n) modulo two for all n ≥ 0. NAME and EXAMPLE specify the defining series."
+    },
+    "dependencies": "Target imports Mathlib for formal power series, absolute value and binomial coefficients. The proof cites the fixed TrureTuring declarations as a separate solution.",
+    "domains": "The series belongs to PowerSeries ℤ, the coefficient and remainder computations are integral, and n ranges over ℕ.",
+    "nonvacuity": "The first conjunct asserts a normalized solution of the given equation. The fixed generatingSeries and generating_equation exhibit a witness.",
+    "preparer": "site-publication-4178aebc8c035e715dd89c22691ec3a830e15812",
+    "reviewer": "site-review-BgKnk9gXmdh7ulE2yOwtgPpcpmqhZ3nmoCe6NLUU4Q0",
+    "source_sha256": "6d0900b196a2e4678a0d48530477e887a4fb47f8bfb093192abdd3be67f0eb6e",
+    "target_digest": "d3b9b416ee0e65b8de5736550746e338640d26d6c13a2032bcd13799d7f57f9f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A380709, COMMENTS, the sole conjecture. See the entry title for the defining equation, OFFSET for the initial index, and EXAMPLE (“RELATED SERIES”) and PROG for coefficientwise absolute value.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited for OEIS A380709. The fixed TrureTuring formalization proves the congruence at every positive index, supplies the constant term at zero, and identifies its constructed series with every normalized solution of the defining equation.",
+    "revision": "4178aebc8c035e715dd89c22691ec3a830e15812",
+    "sha256": "6d0900b196a2e4678a0d48530477e887a4fb47f8bfb093192abdd3be67f0eb6e"
+  },
+  "source_digest": "6d0900b196a2e4678a0d48530477e887a4fb47f8bfb093192abdd3be67f0eb6e",
+  "sources": {
+    "README.md": {
+      "sha256": "6d0900b196a2e4678a0d48530477e887a4fb47f8bfb093192abdd3be67f0eb6e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  let IsGeneratingSeries : PowerSeries ℤ → Prop := fun A =>\n    constantCoeff A = 1 ∧\n      A = 1 + X * (mk (fun n => |coeff n (invOfUnit A 1)|)) ^ 3\n  (∃ A : PowerSeries ℤ, IsGeneratingSeries A) ∧\n    ∀ A : PowerSeries ℤ, IsGeneratingSeries A →\n      ∀ n : ℕ, coeff n A % 2 =\n        (if n = 0 then 1 else (Nat.choose (4 * n - 1) n : ℤ)) % 2\n",
+    "state": "preparing",
+    "target_digest": "d3b9b416ee0e65b8de5736550746e338640d26d6c13a2032bcd13799d7f57f9f"
+  },
+  "target_id": "proposition"
+}

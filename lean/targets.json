@@ -24,6 +24,30 @@
           "value": "这条同余式把 A380709 中奇数项的正下标与 OEIS A263132 对应起来，并涵盖常数项的奇偶性。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero, the binomial convention yields one and A has constant coefficient one. At all positive indices the upper entry 4n−1 is a natural number.",
+        "correspondence": {
+          "conclusion": "A normalized solution exists, and every normalized solution has the stated parity at all natural indices, including zero.",
+          "correspondence": "The frozen predicate mirrors the coefficient ring, normalization, inverse and cube. Equality of integer remainder modulo two expresses the displayed congruence.",
+          "definitions": "Use the ordinary integer generating series, its multiplicative formal inverse, and the series of pointwise absolute values of the inverse coefficients.",
+          "hypotheses": "Assume the constant coefficient is one and the series satisfies the formal equation with the cube formed after applying coefficientwise absolute value.",
+          "reviewer": "site-review-BgKnk9gXmdh7ulE2yOwtgPpcpmqhZ3nmoCe6NLUU4Q0",
+          "scope": "This is the sole A380709 COMMENTS conjecture. The added existence obligation and the all-normalized-solutions formulation present the given sequence nonvacuously. Upstream uniqueness identifies that scope with the source sequence.",
+          "source_statement": "OEIS A380709 COMMENTS gives a(n) congruent to binomial(4n−1,n) modulo two for all n ≥ 0. NAME and EXAMPLE specify the defining series."
+        },
+        "dependencies": "Target imports Mathlib for formal power series, absolute value and binomial coefficients. The proof cites the fixed TrureTuring declarations as a separate solution.",
+        "domains": "The series belongs to PowerSeries ℤ, the coefficient and remainder computations are integral, and n ranges over ℕ.",
+        "evidence": {
+          "audit_sha256": "8ef8d6c9ff99b781c4d157def4de0cd1de61303d1a9e3d061cb0bd3e731a51f0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9febe250c7fb06432daf0a154d1c104bd8b4bf53708e799cf0200628b947b80c"
+        },
+        "nonvacuity": "The first conjunct asserts a normalized solution of the given equation. The fixed generatingSeries and generating_equation exhibit a witness.",
+        "preparer": "site-publication-4178aebc8c035e715dd89c22691ec3a830e15812",
+        "reviewer": "site-review-BgKnk9gXmdh7ulE2yOwtgPpcpmqhZ3nmoCe6NLUU4Q0",
+        "source_sha256": "6d0900b196a2e4678a0d48530477e887a4fb47f8bfb093192abdd3be67f0eb6e",
+        "target_digest": "d3b9b416ee0e65b8de5736550746e338640d26d6c13a2032bcd13799d7f57f9f"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "4178aebc8c035e715dd89c22691ec3a830e15812",
         "sha256": "6d0900b196a2e4678a0d48530477e887a4fb47f8bfb093192abdd3be67f0eb6e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d3b9b416ee0e65b8de5736550746e338640d26d6c13a2032bcd13799d7f57f9f"
     }
   }

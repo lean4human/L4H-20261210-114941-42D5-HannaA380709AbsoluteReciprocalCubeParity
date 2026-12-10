@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural indices include zero, with coeff 0 A equal to the constant coefficient under the normalization.",
+      "clause": "ordinary-coefficients",
+      "conclusion": "The coefficient entering the parity assertion is the ordinary coefficient, with no factorial rescaling.",
+      "definitions": "The ordinary generating series has coefficient a(n) at x to the n-th power, represented by coeff n A.",
+      "dependencies": "Mathlib supplies PowerSeries and its coefficient operation on each natural index.",
+      "hypotheses": "The surrounding predicate restricts A to an integer formal power series satisfying the equation and normalization.",
+      "nonvacuity": "The separate existential conjunct provides an actual series whose coefficients are covered by the assertion.",
+      "quantifiers": "For each normalized A and for each natural n, coeff n A denotes the n-th coefficient of the same A.",
+      "scope_and_credit": "The OEIS entry defines A380709 by an ordinary generating function and lists its coefficients starting at index zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term of the inverse is one because it inverts the given constant term one.",
+      "clause": "normalized-reciprocal",
+      "conclusion": "The input to the absolute-value construction is the formal inverse of the same A appearing on the left of the equation.",
+      "definitions": "The reciprocal is the multiplicative inverse in the formal-series ring, encoded by invOfUnit A 1 for unit constant coefficient one.",
+      "dependencies": "PowerSeries.invOfUnit supplies the reciprocal with respect to a unit constant term, as used in the fixed upstream agreement lemma.",
+      "hypotheses": "Constant coefficient one is the explicit normalization and provides the unit needed for the indicated inverse.",
+      "nonvacuity": "A normalized solution is supplied by the separate existence conjunct of the target.",
+      "quantifiers": "The normalization and inverse apply to every candidate A in the domain of the generating-series predicate.",
+      "scope_and_credit": "Hanna’s title uses 1/A(x), and the RELATED SERIES example gives the signed coefficients of this formal reciprocal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero inverse coefficient one maps to one, and negative inverse coefficients change sign individually.",
+      "clause": "coefficientwise-absolute-value",
+      "conclusion": "The term constructed by mk equals the source’s coefficientwise absolute-value series and forms the base of the cube.",
+      "definitions": "PowerSeries.mk assembles the series whose degree-n coefficient is the integer absolute value of the reciprocal coefficient.",
+      "dependencies": "The Lean constructor and integer absolute value implement the operation directly. Upstream absSeries unfolds to the same expression.",
+      "hypotheses": "The integer coefficient ring supplies ordinary absolute value, and normalization supplies the formal inverse being used.",
+      "nonvacuity": "The entry illustrates the operation with signed reciprocal coefficients, including the coefficients −1 and −2 in degrees one and two.",
+      "quantifiers": "The constructor takes an absolute value at each natural index of the reciprocal before any cube is formed.",
+      "scope_and_credit": "The source EXAMPLE and PARI code explain the operation in the title. This clause records the defining operation of A380709.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiplication by X makes the constant coefficient of the product zero, consistent with the constant term one on the right.",
+      "clause": "defining-equation",
+      "conclusion": "Both formulations equate A with one plus X times the cube of the coefficientwise absolute value of its inverse.",
+      "definitions": "X is the degree-one indeterminate. The cubed object is the series obtained by taking coefficientwise absolute values after inversion.",
+      "dependencies": "Mathlib provides the formal power series operations, with the cube formed by multiplication in the series ring.",
+      "hypotheses": "The equation is taken in PowerSeries ℤ with A normalized to constant term one.",
+      "nonvacuity": "The equation is imposed on an existential witness as well as on all series to which the parity implication is applied.",
+      "quantifiers": "The equation is the same defining condition for the existence witness and for every series tested in the universal conjunct.",
+      "scope_and_credit": "OEIS NAME and RELATED SERIES give this same cubic equation. The fixed TrureTuring generating_equation is the formal witness evidence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All degrees of the existentially witnessed series are covered, including the constant coefficient at degree zero.",
+      "clause": "existence-and-all-solutions",
+      "conclusion": "The target states existence and requires parity for every normalized solution. Uniqueness is available as a bridge in the proof.",
+      "definitions": "IsGeneratingSeries combines constant coefficient one with Hanna’s formal reciprocal-cube equation.",
+      "dependencies": "The statement uses elementary Lean quantifiers over PowerSeries ℤ. The submitted solution cites generating_equation and generating_unique.",
+      "hypotheses": "Membership in the predicate is the only condition on A used for the universal coefficient assertion.",
+      "nonvacuity": "The explicit existence obligation prevents the universal implication from being satisfied merely by an empty set of solutions.",
+      "quantifiers": "An existential conjunct supplies one normalized solution and a separate universal implication covers every normalized solution.",
+      "scope_and_credit": "The entry presents one generated sequence. Existence and universality make that reading explicit, and fixed upstream uniqueness identifies the coefficients of every normalized solution with that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n positive, 4n−1 is nonnegative. The if branch at zero gives the residue of one separately.",
+      "clause": "all-index-parity",
+      "conclusion": "Equality of integer remainders modulo positive two expresses Hanna’s congruence in the affirmative direction.",
+      "definitions": "At positive n the binomial upper entry is 4n−1 and its lower entry is n. Lean casts the natural binomial coefficient to ℤ.",
+      "dependencies": "The target uses Nat.choose and integer remainder. The fixed upstream hanna_conjecture supplies the positive-index statement exactly.",
+      "hypotheses": "Only the normalized series predicate is assumed in the implication. The positive-index restriction is used solely within the binomial branch.",
+      "nonvacuity": "The existential conjunct guarantees at least one series to which the congruence applies at every index.",
+      "quantifiers": "The source range n ≥ 0 is exactly all n : ℕ, quantified after the normalized generating series in Lean.",
+      "scope_and_credit": "The sole COMMENTS conjecture is credited to Hanna. The fixed upstream proof of its positive-index part is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target takes the explicit zero branch before using Nat.choose, avoiding a change of interpretation from natural subtraction at zero.",
+      "clause": "zero-index",
+      "conclusion": "At zero the parity assertion checks the residue of the constant coefficient against the residue of one.",
+      "definitions": "The generalized binomial with upper entry −1 and lower entry zero has value one, encoded directly as an integer literal.",
+      "dependencies": "Constant coefficient agrees with coeff 0. The solution uses upstream a_zero after identifying A with generatingSeries.",
+      "hypotheses": "The normalizing condition gives constant coefficient one for every series satisfying the generating-series predicate.",
+      "nonvacuity": "The witnessed normalized series has a degree-zero coefficient equal to one, so the zero case is attained.",
+      "quantifiers": "Zero is one value of the same universal natural-number quantifier, with a dedicated branch in the right-hand side.",
+      "scope_and_credit": "The zero case belongs to the OEIS statement n ≥ 0, and the fixed archive records this binomial convention explicitly.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9febe250c7fb06432daf0a154d1c104bd8b4bf53708e799cf0200628b947b80c",
+  "repository": "lean4human/L4H-20261210-114941-42D5-HannaA380709AbsoluteReciprocalCubeParity",
+  "reviewer_operation": "site-review-BgKnk9gXmdh7ulE2yOwtgPpcpmqhZ3nmoCe6NLUU4Q0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A380709 NAME gives the ordinary generating-series equation. OFFSET starts at zero, and EXAMPLE and PARI PROG fix the inverse, coefficientwise absolute value and order of operations. COMMENTS contains the single conjecture, the positive-direction congruence at every nonnegative index. The frozen text makes normalization, existence and the zero-index reading explicit. The fixed generating_unique theorem identifies all normalized formal solutions with the series of the entry, so the universal formulation retains the intended scope. The RELATED SERIES examples, SPECIFIC VALUES and comparison or adjacent sequences offer context and pose no separate A380709 question.",
+  "source_digest": "6d0900b196a2e4678a0d48530477e887a4fb47f8bfb093192abdd3be67f0eb6e",
+  "target_id": "proposition"
+}
