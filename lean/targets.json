@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-114941-42D5-HannaA380709AbsoluteReciprocalCubeParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the ordinary generating series for OEIS A380709, specified by the formal equation\n$$\nA(x)=1+x\\bigl(\\operatorname{Abs}(A(x)^{-1})\\bigr)^3.\n$$\n\nShow that the equation has a solution in $\\mathbb{Z}[[x]]$ with $A(0)=1$ and that, for every such solution and every nonnegative integer $n$,\n$$\na(n)\\equiv\\binom{4n-1}{n}\\pmod{2}.\n$$\nAt $n=0$ the binomial coefficient is interpreted as $\\binom{-1}{0}=1$.",
+          "title": "Hanna’s parity conjecture for OEIS A380709",
+          "value": "The congruence would identify the positive indices at which A380709 has odd coefficients with OEIS A263132. It also includes the odd constant term."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n$ 为 OEIS A380709 的普通生成级数，满足下列形式幂级数方程。\n$$\nA(x)=1+x\\bigl(\\operatorname{Abs}(A(x)^{-1})\\bigr)^3.\n$$\n\n证明该方程在 $\\mathbb{Z}[[x]]$ 中存在满足 $A(0)=1$ 的解，并且对每个这样的解及每个非负整数 $n$，都有\n$$\na(n)\\equiv\\binom{4n-1}{n}\\pmod{2}.\n$$\n当 $n=0$ 时，二项式系数按 $\\binom{-1}{0}=1$ 理解。",
+          "title": "Hanna 关于 OEIS A380709 的系数奇偶性猜想",
+          "value": "这条同余式把 A380709 中奇数项的正下标与 OEIS A263132 对应起来，并涵盖常数项的奇偶性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A380709, COMMENTS, the sole conjecture. See the entry title for the defining equation, OFFSET for the initial index, and EXAMPLE (“RELATED SERIES”) and PROG for coefficientwise absolute value.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited for OEIS A380709. The fixed TrureTuring formalization proves the congruence at every positive index, supplies the constant term at zero, and identifies its constructed series with every normalized solution of the defining equation.",
+        "revision": "4178aebc8c035e715dd89c22691ec3a830e15812",
+        "sha256": "6d0900b196a2e4678a0d48530477e887a4fb47f8bfb093192abdd3be67f0eb6e"
+      },
+      "state": "preparing",
+      "target_digest": "d3b9b416ee0e65b8de5736550746e338640d26d6c13a2032bcd13799d7f57f9f"
+    }
+  }
 }
